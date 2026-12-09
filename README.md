@@ -84,3 +84,23 @@ python lab05/src/gradient_check.py
 python lab05/src/train_moons.py
 python lab05/src/execution_modes.py
 ```
+
+
+## Lab 6
+
+Lab 6 turns the Lab 3 CNN into a YAML-driven training pipeline with
+MLflow tracking and checkpoints, and studies profiling, workers, batch
+size, optimizers, schedules, gradient accumulation and resume.
+The report, results and individual project proposal are in `lab06/`.
+
+Run the scripts from the project root:
+
+```powershell
+python lab06/src/train.py --config lab06/config.yaml
+python lab06/src/profile_epoch.py
+python lab06/src/workers_study.py
+python lab06/src/batch_study.py
+python lab06/src/optimizer_study.py
+python lab06/src/accumulation_study.py
+python lab06/src/resume_study.py
+```
