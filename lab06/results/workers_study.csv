@@ -1,0 +1,6 @@
+num_workers,loading_seconds,loading_samples_per_s,training_seconds,training_samples_per_s
+0,2.422,22704,14.452,3806
+1,5.430,10129,15.605,3525
+2,6.172,8911,20.051,2743
+4,17.987,3058,23.609,2330
+8,32.990,1667,39.424,1395
