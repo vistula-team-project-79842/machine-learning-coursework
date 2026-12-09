@@ -1,0 +1,25 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               backward         0.74%     121.043ms        60.02%        9.790s      22.767ms           430  
+autograd::engine::evaluate_function: ConvolutionBack...         0.05%       8.249ms        54.78%        8.935s      10.389ms           860  
+                                   ConvolutionBackward0         0.04%       6.118ms        54.71%        8.924s      10.377ms           860  
+                             aten::convolution_backward        54.63%        8.911s        54.69%        8.920s      10.372ms           860  
+                                           data_loading         0.04%       7.323ms        28.78%        4.694s      10.891ms           431  
+enumerate(DataLoader)#_SingleProcessDataLoaderIter._...        20.75%        3.385s        28.73%        4.687s      10.874ms           431  
+                                                forward         0.58%      93.854ms         8.00%        1.304s       3.033ms           430  
+                                       aten::max_pool2d         0.11%      17.928ms         3.73%     607.819ms     706.766us           860  
+                          aten::max_pool2d_with_indices         3.71%     605.546ms         3.71%     605.546ms     704.123us           860  
+                                         optimizer_step         1.03%     167.847ms         3.21%     523.264ms       1.217ms           430  
+     autograd::engine::evaluate_function: ReluBackward0         0.10%      16.567ms         2.97%     483.963ms     562.748us           860  
+                                          ReluBackward0         0.03%       4.618ms         2.86%     466.980ms     543.000us           860  
+                               aten::threshold_backward         2.84%     462.778ms         2.84%     462.778ms     538.114us           860  
+                                               aten::to         0.63%     103.446ms         2.43%     396.989ms       1.002us        396186  
+                                           aten::conv2d         0.04%       6.039ms         2.27%     370.404ms     430.702us           860  
+                                      aten::convolution         0.06%       9.200ms         2.25%     367.567ms     427.403us           860  
+                                     aten::_convolution         0.05%       7.510ms         2.19%     357.071ms     415.199us           860  
+                                         aten::_to_copy         1.84%     300.623ms         2.18%     356.206ms       2.032us        175320  
+                               aten::mkldnn_convolution         2.12%     346.273ms         2.15%     350.857ms     407.973us           860  
+                               Optimizer.step#Adam.step         0.89%     145.051ms         2.13%     346.633ms     806.123us           430  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 16.311s
