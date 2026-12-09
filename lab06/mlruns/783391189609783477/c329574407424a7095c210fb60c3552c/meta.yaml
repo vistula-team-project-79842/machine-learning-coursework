@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/ASUS/Documents/machine-learning-coursework/lab06/mlruns/783391189609783477/c329574407424a7095c210fb60c3552c/artifacts
+end_time: 1796781420152
+entry_point_name: ''
+experiment_id: '783391189609783477'
+lifecycle_stage: active
+run_id: c329574407424a7095c210fb60c3552c
+run_name: batch_128
+run_uuid: c329574407424a7095c210fb60c3552c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796781343172
+status: 3
+tags: []
+user_id: ASUS

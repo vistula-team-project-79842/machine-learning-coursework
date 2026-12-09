@@ -1,0 +1,6 @@
+batch_size,throughput_samples_per_s,peak_memory_mib,validation_accuracy,test_accuracy
+32,2665,493.1,0.9022,0.9027
+64,3532,490.2,0.8998,0.8966
+128,4207,496.9,0.8964,0.8939
+256,4862,524.2,0.8874,0.8883
+512,5243,565.4,0.8708,0.8676
