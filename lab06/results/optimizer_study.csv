@@ -1,0 +1,6 @@
+group,run,optimizer,lr,scheduler,final_train_loss,best_val_accuracy,final_val_accuracy,test_accuracy
+schedule,adam_steplr,adam,0.001,step,0.2217,0.9052,0.9032,0.9000
+schedule,adam_cosine,adam,0.001,cosine,0.2161,0.9064,0.9064,0.9014
+schedule,adam_plateau,adam,0.001,plateau,0.2101,0.9060,0.9056,0.8951
+optimizer,sgd_momentum,sgd,0.01,none,0.2250,0.9002,0.8978,0.8982
+optimizer,adam,adam,0.001,none,0.2101,0.9060,0.9056,0.8951

@@ -1,0 +1,28 @@
+checkpoint:
+  folder: lab06/checkpoints
+  resume: false
+data:
+  num_workers: 0
+  root: data
+  validation_size: 5000
+mlflow:
+  experiment: lab06-training-pipeline
+  run_name: adam_cosine
+  tracking_folder: lab06/mlruns
+model:
+  name: CNN
+optimizer:
+  lr: 0.001
+  momentum: 0.9
+  name: adam
+scheduler:
+  gamma: 0.1
+  name: cosine
+  patience: 1
+  step_size: 5
+seed: 42
+training:
+  accumulation_steps: 1
+  batch_size: 128
+  epochs: 10
+  stop_after_epoch: null

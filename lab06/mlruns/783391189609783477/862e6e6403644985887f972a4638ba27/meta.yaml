@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/ASUS/Documents/machine-learning-coursework/lab06/mlruns/783391189609783477/862e6e6403644985887f972a4638ba27/artifacts
+end_time: 1796782282111
+entry_point_name: ''
+experiment_id: '783391189609783477'
+lifecycle_stage: active
+run_id: 862e6e6403644985887f972a4638ba27
+run_name: sgd_momentum
+run_uuid: 862e6e6403644985887f972a4638ba27
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796782147852
+status: 3
+tags: []
+user_id: ASUS
