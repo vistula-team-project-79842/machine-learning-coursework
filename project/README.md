@@ -39,3 +39,21 @@ python project/src/train_baseline.py
 - `data_pipeline.py` downloads, validates, splits and hashes the data.
 - `train_baseline.py` trains the CNN and writes `results/baseline.pt` and
   `results/metrics.json`.
+
+## Milestone 2: deployed prototype
+
+The baseline is exported to ONNX and served with the FastAPI service from
+Lab 10. It runs locally and has the endpoints `GET /health` and
+`POST /predict`. The ONNX model has the same test accuracy as the baseline
+(0.9013) and a size of 81.2 KB.
+
+```powershell
+python project/src/export_model.py
+python project/src/serve.py
+```
+
+In a second terminal:
+
+```powershell
+python lab10/src/send_requests.py http://127.0.0.1:8001 project/model
+```

@@ -1,0 +1,3 @@
+{"time": "2026-12-29T18:21:29.456174+00:00", "input_hash": "b286856aaca63b3470d66e55a7530fa17e4799208abf4e854926a51c272f26f3", "status": 200, "prediction": 7, "confidence": 0.8135, "input_mean": -0.0823, "model_ms": 0.279, "latency_ms": 2.418}
+{"time": "2026-12-29T18:21:29.593653+00:00", "input_hash": "d1e8d679ea66c0007ff454b71b113d1826b64f1985f46aee41549de12ed02f3e", "status": 400, "prediction": null, "confidence": null, "latency_ms": 1.543}
+{"time": "2026-12-29T18:21:29.749034+00:00", "input_hash": "738a240e909b01116a3253fa2ae49e436120dbbed218bff87c92e5386d9e8a61", "status": 400, "prediction": null, "confidence": null, "latency_ms": 1.283}

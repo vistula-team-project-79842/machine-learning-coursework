@@ -15,4 +15,4 @@ jobs:
       - name: Install dependencies
         run: pip install -r lab10/requirements-ci.txt
       - name: Run tests
-        run: python -m pytest lab10/tests -v
+        run: python -m pytest lab10/tests project/tests -v

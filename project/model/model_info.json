@@ -1,0 +1,19 @@
+{
+  "name": "project-baseline-cnn",
+  "source": "project/results/baseline.pt",
+  "test_accuracy": 0.9013,
+  "mean": 0.2862,
+  "std": 0.3531,
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ]
+}
