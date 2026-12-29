@@ -142,6 +142,26 @@ python lab08/src/compare_variants.py
 ```
 
 
+## Lab 9
+
+Lab 9 benchmarks the Lab 7 CNN: latency percentiles, batch size and
+thread scaling, a roofline experiment, energy estimates, and PyTorch
+against ONNX Runtime. The protocol, report and results are in `lab09/`.
+The scripts need the Lab 7 checkpoint and the Lab 8 ONNX file, so run
+those labs first.
+
+Run the scripts from the project root:
+
+```powershell
+python lab09/src/single_latency.py
+python lab09/src/batch_throughput.py
+python lab09/src/thread_scaling.py
+python lab09/src/roofline.py
+python lab09/src/energy.py
+python lab09/src/runtime_comparison.py
+```
+
+
 ## Project
 
 The individual project is an on-device clothing classifier. The code,
