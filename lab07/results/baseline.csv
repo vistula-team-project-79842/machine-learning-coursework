@@ -1,0 +1,2 @@
+model,test_accuracy,parameters,size_kb,latency_ms
+baseline,0.9091,1025866,4009.9,0.3587
