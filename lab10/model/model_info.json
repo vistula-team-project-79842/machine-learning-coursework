@@ -1,0 +1,20 @@
+{
+  "name": "fashion-mnist-cnn-baseline",
+  "source": "Lab 8 ONNX export of the Lab 7 baseline CNN",
+  "sha256": "4afac6060e3b8ab6aa75d03cdd6cae3eb0c61ea00d9f07e01f441581001e8cf0",
+  "lab8_test_accuracy": 0.9091,
+  "mean": 0.286,
+  "std": 0.353,
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ]
+}
