@@ -14,8 +14,12 @@ estimate energy and carbon, and compare PyTorch with ONNX Runtime fairly.
 - **Model:** The Lab 7 baseline CNN (1,025,866 parameters, float32) and
   its ONNX export from Lab 8.
 - **Timing:** 10 warm-up runs and 100 timed runs per configuration, seed
-    42, laptop plugged in and in Silent mode. Browser and media apps were
-  closed; VS Code, WhatsApp and the Claude app stayed open.
+  42, laptop plugged in and in Silent mode.
+- **Closed apps:** Browser, media, chat and editor apps were closed, and
+  only a PowerShell window was open.
+- **Repeated measurements:** All experiments were run three times. In the
+  first two sets some apps were still open in the background, so this
+  report uses only the third set. The first set is in the Git history.
 - **System:** Intel Core Ultra 7 255H (16 cores, 16 threads), 16 GB
   memory, PyTorch 2.3.1, ONNX Runtime 1.18.0. Package versions are in
   `results/versions.txt`.
@@ -29,14 +33,14 @@ estimate energy and carbon, and compare PyTorch with ONNX Runtime fairly.
 
 | p50 (ms) | p95 (ms) | p99 (ms) | Mean (ms) | Maximum (ms) |
 |---:|---:|---:|---:|---:|
-| 0.370 | 0.513 | 0.793 | 0.379 | 0.978 |
+| 0.252 | 0.424 | 0.610 | 0.281 | 0.656 |
 
 ![Latency histogram and cold start](results/single_latency.png)
 
-The mean hides the slow runs: p99 is about 2.1 times p50.
+The mean hides the slow runs: p99 is about 2.4 times p50.
 
-**Cold start:** In 10 new processes, the first prediction took 3.03 ms
-(median), about 8 times the warm p50. The second took only 0.33 ms. A
+**Cold start:** In 10 new processes, the first prediction took 2.74 ms
+(median), about 11 times the warm p50. The second took only 0.33 ms. A
 likely reason is that memory and threads are prepared during the first
 call. This time does not include starting Python or loading the model.
 
@@ -44,37 +48,37 @@ call. This time does not include starting Python or loading the model.
 
 | Batch size | Images per second | Gain | p50 per batch (ms) |
 |---:|---:|---:|---:|
-| 1 | 4,254 | - | 0.235 |
-| 2 | 4,869 | 14.5% | 0.411 |
-| 4 | 7,901 | 62.3% | 0.506 |
-| 8 | 11,714 | 48.3% | 0.683 |
-| 16 | 15,428 | 31.7% | 1.037 |
-| 32 | 17,906 | 16.1% | 1.787 |
-| 64 | 19,350 | 8.1% | 3.307 |
-| 128 | 20,380 | 5.3% | 6.281 |
+| 1 | 3,942 | - | 0.254 |
+| 2 | 5,422 | 37.5% | 0.369 |
+| 4 | 8,863 | 63.5% | 0.451 |
+| 8 | 12,657 | 42.8% | 0.632 |
+| 16 | 16,989 | 34.2% | 0.942 |
+| 32 | 20,195 | 18.9% | 1.585 |
+| 64 | 21,435 | 6.1% | 2.986 |
+| 128 | 22,495 | 4.9% | 5.690 |
 
 ![Throughput against batch size](results/batch_throughput.png)
 
 With the 10% rule from the protocol, throughput stops improving after
-batch size 32. From 32 to 128 it grows by only 14%, while the time for
-one batch becomes 3.5 times longer.
+batch size 32. From 32 to 128 it grows by only 11%, while the time for
+one batch becomes 3.6 times longer.
 
 ### Thread scaling
 
 | Threads | Speedup, batch 1 | Speedup, batch 128 | Ideal |
 |---:|---:|---:|---:|
 | 1 | 1.00 | 1.00 | 1 |
-| 2 | 1.12 | 1.91 | 2 |
-| 4 | 0.83 | 3.27 | 4 |
-| 8 | 1.07 | 4.47 | 8 |
-| 16 | 1.42 | 4.94 | 16 |
+| 2 | 1.06 | 1.89 | 2 |
+| 4 | 0.89 | 3.29 | 4 |
+| 8 | 1.04 | 4.69 | 8 |
+| 16 | 1.33 | 4.95 | 16 |
 
 ![Speedup against ideal linear speedup](results/thread_scaling.png)
 
 A single image is too little work to share, so more threads hardly help
 and 4 threads were even slower. Batch size 128 was added to show a
 larger workload. It is close to ideal with 2 threads, but gains only
-about 10% from 8 to 16 threads. Possible reasons are that only 6 of the
+about 6% from 8 to 16 threads. Possible reasons are that only 6 of the
 16 cores are fast performance cores, that all cores share the memory,
 and that Silent mode limits power. This experiment cannot separate them.
 
@@ -93,37 +97,36 @@ and that Silent mode limits power. This experiment cannot separate them.
 
 | Workload | FLOP/byte | 16 threads | 14 threads | Class |
 |---|---:|---:|---:|---|
-| Matrix 128 | 21.3 | 72.6 GFLOP/s | 168.4 GFLOP/s | Compute-bound |
-| Matrix 256 | 42.7 | 262.2 GFLOP/s | 379.4 GFLOP/s | Compute-bound |
-| Matrix 512 | 85.3 | 796.9 GFLOP/s | 444.8 GFLOP/s | Compute-bound |
-| Matrix 1024 | 170.7 | 833.4 GFLOP/s | 901.7 GFLOP/s | Compute-bound |
-| Matrix 2048 | 341.3 | 49.8 GFLOP/s | 928.7 GFLOP/s | Compute-bound |
-| Element-wise add | 0.083 | 52.4 GB/s | 53.5 GB/s | Memory-bound |
+| Matrix 128 | 21.3 | 72.6 GFLOP/s | 176.2 GFLOP/s | Compute-bound |
+| Matrix 256 | 42.7 | 267.0 GFLOP/s | 401.8 GFLOP/s | Compute-bound |
+| Matrix 512 | 85.3 | 821.7 GFLOP/s | 505.7 GFLOP/s | Compute-bound |
+| Matrix 1024 | 170.7 | 934.2 GFLOP/s | 976.1 GFLOP/s | Compute-bound |
+| Matrix 2048 | 341.3 | 86.5 GFLOP/s | 1017.1 GFLOP/s | Compute-bound |
+| Element-wise add | 0.083 | 55.5 GB/s | 54.1 GB/s | Memory-bound |
 
 ![Roofline plot](results/roofline.png)
 
-- **Small matrices** are far below the limit. They finish in less than
-  0.2 ms, so the cost of starting threads is probably large.
-- **Matrix 2048 with 16 threads** was very slow and unstable (p50 345 ms,
-  p95 955 ms). When all cores are used, one interrupted thread can make
+- **Small matrices** are far below the limit. Sizes 128 and 256 finish in
+  less than 0.2 ms, so the cost of starting threads is probably large.
+- **Matrix 2048 with 16 threads** was very slow and unstable (p50 199 ms,
+  p95 644 ms). When all cores are used, one interrupted thread can make
   the others wait. I added 14 threads to test this, and the time fell to
-  18.5 ms. This supports the explanation but does not prove it.
-- **Above 100%:** Two results are slightly above 896 GFLOP/s. The
+  16.9 ms. This supports the explanation but does not prove it.
+- **Above the limit:** Three results are up to 14% above 896 GFLOP/s. The
   published number is probably based on the 2.0 GHz base frequency, and
-  the CPU can run faster for a short time. It is a reference, not a hard
-  limit.
+  the CPU can run faster than that. It is a reference, not a hard limit.
 - **Element-wise add** does little compute per byte, so memory sets its
-  speed. It reached about 44% of the published bandwidth.
+  speed. It reached about 46% of the published bandwidth.
 
 ### Energy and carbon
 
 | Run | Time (s) | Energy (kWh) | Carbon (g CO2eq) | Energy per image (J) |
 |---|---:|---:|---:|---:|
-| Training, 5 epochs | 51.7 | 0.000694 | 0.439 | 0.0091 |
-| Inference, 10,000 single images | 3.0 | 0.000040 | 0.025 | 0.0143 |
+| Training, 5 epochs | 50.2 | 0.000674 | 0.427 | 0.0088 |
+| Inference, 10,000 single images | 2.6 | 0.000035 | 0.022 | 0.0125 |
 
-Training used about 17 times more energy than the inference run. After
-about 175,000 single predictions, inference would use more energy than
+Training used about 19 times more energy than the inference run. After
+about 194,000 single predictions, inference would use more energy than
 this training run.
 
 **These are estimates, not measurements:**
@@ -139,31 +142,31 @@ this training run.
 
 | Runtime | p50 (ms) | p95 (ms) | p99 (ms) | Fastest round (ms) | Slowest round (ms) |
 |---|---:|---:|---:|---:|---:|
-| PyTorch | 0.276 | 0.380 | 0.505 | 0.265 | 0.288 |
-| ONNX Runtime | 0.057 | 0.063 | 0.132 | 0.053 | 0.058 |
+| PyTorch | 0.257 | 0.333 | 0.473 | 0.236 | 0.263 |
+| ONNX Runtime | 0.062 | 0.065 | 0.091 | 0.054 | 0.063 |
 
 ![Runtime comparison](results/runtime_comparison.png)
 
 Both runtimes were measured in 10 rounds of 100 runs in alternating
-order. ONNX Runtime was 4.9 times faster. Its slowest round (0.058 ms)
-was faster than the fastest PyTorch round (0.265 ms), so **the difference
+order. ONNX Runtime was 4.2 times faster. Its slowest round (0.063 ms)
+was faster than the fastest PyTorch round (0.236 ms), so **the difference
 exceeds run-to-run variation**. The outputs differed by at most 1.91e-06.
 
-The exact factor is less certain. Lab 8 measured about 7 times, and the
-PyTorch p50 for the same workload was between 0.24 and 0.37 ms in the
-different experiments of this lab.
+The exact factor is less certain. It was 4.9, 4.6 and 4.2 in the three
+sets of measurements, and about 7 in Lab 8. ONNX Runtime was clearly
+faster every time.
 
 ## Conclusions
 
-1. The average latency was 0.38 ms, though it misses the slow outliers.
-   The p99 was 0.79 ms (about 2x p50), and the first run in a fresh
-   process took 3.03 ms.
+1. The average latency was 0.28 ms, though it misses the slow outliers.
+   The p99 was 0.61 ms (about 2.4x p50), and the first run in a fresh
+   process took 2.74 ms.
 
 2. Bigger batches and more threads only helped up to a point. Throughput
    almost stopped going up after batch size 32, and 16 threads gave up
-   to 4.9x speedup instead of 16x.
+   to 5x speedup instead of 16x.
 
-3. ONNX Runtime was about 4.9x faster than PyTorch, and I trust the gap
+3. ONNX Runtime was about 4.2x faster than PyTorch, and I trust the gap
    since even its slowest round beat PyTorch's fastest one.
 
 ## Limitations
