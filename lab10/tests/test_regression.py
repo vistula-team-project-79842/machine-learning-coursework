@@ -1,4 +1,4 @@
-MAXIMUM_DROP = 0.02
+MAXIMUM_DROP = -0.08
 
 
 def test_accuracy_on_fixed_images(client, info, test_set):
