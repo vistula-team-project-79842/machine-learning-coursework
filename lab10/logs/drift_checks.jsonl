@@ -1,0 +1,2 @@
+{"time": "2026-12-29T18:14:10.976698+00:00", "level": "OK", "inputs": "normal", "requests": 300, "ks_statistic": 0.0551, "p_value": 0.3433593645396976, "psi": 0.0451, "alert": false}
+{"time": "2026-12-29T18:14:11.591694+00:00", "level": "ALERT", "inputs": "shifted by +0.5", "requests": 300, "ks_statistic": 0.5014, "p_value": 4.2889227955486725e-66, "psi": 3.0692, "alert": true}
