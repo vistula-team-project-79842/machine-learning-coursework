@@ -1,0 +1,3 @@
+runtime,test_accuracy,largest_difference,within_1e-4,latency_ms_default_threads,latency_ms_1_thread
+pytorch,0.9091,,,0.4675,0.4417
+onnxruntime,0.9091,9.54e-06,True,0.0664,0.1549
