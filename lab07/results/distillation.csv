@@ -1,0 +1,4 @@
+model,test_accuracy,parameters,size_kb,latency_ms
+teacher,0.9091,1025866,4009.9,0.2594
+student_plain,0.8995,105866,416.2,0.1752
+student_distilled,0.8999,105866,416.2,0.1680
