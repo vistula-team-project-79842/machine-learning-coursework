@@ -1,0 +1,4 @@
+model,backend,test_accuracy,size_kb,latency_ms_16_threads,latency_ms_1_thread
+baseline,none,0.9091,4009.9,0.2785,0.3773
+static_quant,fbgemm,0.9109,1019.4,0.4353,0.2837
+static_quant_dark_calibration,fbgemm,0.8810,1019.4,0.4111,0.2833
