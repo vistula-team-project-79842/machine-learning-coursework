@@ -1,0 +1,15 @@
+train: rows -> OK
+train: image shape 28x28 -> OK
+train: pixel type uint8 -> OK
+train: labels 0-9 -> OK
+train: no blank images -> OK
+train: images per class [6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000]
+test: rows -> OK
+test: image shape 28x28 -> OK
+test: pixel type uint8 -> OK
+test: labels 0-9 -> OK
+test: no blank images -> OK
+test: images per class [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+Train images removed because they repeat another train image: 0
+Train images removed because they also appear in test: 0
+Rows after split: {'train': 55000, 'validation': 5000, 'test': 10000}

@@ -1,0 +1,13 @@
+{
+  "model": "baseline_cnn_float32",
+  "seed": 42,
+  "epochs": 10,
+  "parameters": 20490,
+  "validation_accuracy": 0.9188,
+  "test_accuracy": 0.9013,
+  "latency_ms": 0.16,
+  "size_kb": 82.6,
+  "meets_latency_limit_50_ms": true,
+  "meets_size_limit_5_mb": true,
+  "meets_accuracy_target_0.91": false
+}

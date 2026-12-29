@@ -1,0 +1,16 @@
+dataset: Fashion-MNIST (torchvision.datasets.FashionMNIST)
+seed: 42
+rows:
+  train: 55000
+  validation: 5000
+  test: 10000
+normalization_from_train:
+  mean: 0.2862
+  std: 0.3531
+sha256:
+  train_images: a439549071177acb3a56d7c67369a3b478e47f2644ea0f043723241de1702817
+  train_labels: 89f3785c6283c00fa42ea4fdd7018771056d0e9d12c0c499908c6b3df388d5ad
+  validation_images: a4810d9e6868ded2aad2817f8772d3ae3c8ea0058a90789702784811b2c21661
+  validation_labels: 4df4cce9bc61ac1713da93c0f61b30f60a7bad652c6dc03f8eea5aa0f2efec7f
+  test_images: c867c93ff95360594e8ec3287995350b824dd110b11595c0e13d5423f621867a
+  test_labels: d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae
