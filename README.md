@@ -123,3 +123,26 @@ python lab07/src/measure_pruned.py
 python lab07/src/distillation.py
 python lab07/src/summary.py
 ```
+
+
+## Lab 8
+
+Lab 8 quantizes the Lab 7 models, exports the baseline to ONNX, and
+compares the variants for different platforms. The report and results are
+in `lab08/`. The scripts need the Lab 7 checkpoints, so run Lab 7 first.
+
+Run the scripts from the project root:
+
+```powershell
+python lab08/src/manual_quantization.py
+python lab08/src/dynamic_quantization.py
+python lab08/src/static_quantization.py
+python lab08/src/export_onnx.py
+python lab08/src/compare_variants.py
+```
+
+
+## Project
+
+The individual project is an on-device clothing classifier. The code,
+data card and baseline results are in `project/`.
