@@ -104,3 +104,22 @@ python lab06/src/optimizer_study.py
 python lab06/src/accumulation_study.py
 python lab06/src/resume_study.py
 ```
+
+
+
+## Lab 7
+
+Lab 7 compresses an oversized CNN on Fashion-MNIST with pruning and
+knowledge distillation, and compares accuracy, size, latency, compute
+and energy. The report and results are in `lab07/`.
+
+Run the scripts from the project root, in this order:
+
+```powershell
+python lab07/src/train_baseline.py
+python lab07/src/pruning.py
+python lab07/src/plot_pruning.py
+python lab07/src/measure_pruned.py
+python lab07/src/distillation.py
+python lab07/src/summary.py
+```
