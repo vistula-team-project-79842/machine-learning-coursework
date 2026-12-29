@@ -14,7 +14,8 @@ estimate energy and carbon, and compare PyTorch with ONNX Runtime fairly.
 - **Model:** The Lab 7 baseline CNN (1,025,866 parameters, float32) and
   its ONNX export from Lab 8.
 - **Timing:** 10 warm-up runs and 100 timed runs per configuration, seed
-  42, laptop plugged in and in Silent mode, other apps closed.
+    42, laptop plugged in and in Silent mode. Browser and media apps were
+  closed; VS Code, WhatsApp and the Claude app stayed open.
 - **System:** Intel Core Ultra 7 255H (16 cores, 16 threads), 16 GB
   memory, PyTorch 2.3.1, ONNX Runtime 1.18.0. Package versions are in
   `results/versions.txt`.
