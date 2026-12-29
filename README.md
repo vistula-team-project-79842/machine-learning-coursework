@@ -162,6 +162,27 @@ python lab09/src/runtime_comparison.py
 ```
 
 
+## Lab 10
+
+Lab 10 serves the Lab 8 ONNX model with FastAPI and adds tests, GitHub
+Actions, a load test and drift monitoring. The report and results are in
+`lab10/`. The model file is included, so the service can be started
+directly:
+
+```powershell
+python -m uvicorn service:app --app-dir lab10/src --port 8000
+```
+
+In a second terminal:
+
+```powershell
+python lab10/src/send_requests.py
+python -m pytest lab10/tests project/tests -v
+python lab10/src/load_test.py
+python lab10/src/drift_demo.py
+```
+
+
 ## Project
 
 The individual project is an on-device clothing classifier. The code,
