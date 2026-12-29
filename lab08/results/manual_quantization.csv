@@ -1,0 +1,7 @@
+bits,scaling,levels,mse,fraction_zero
+8,per-tensor,255,8.596e-07,0.0192
+8,per-channel,255,3.122e-07,0.0119
+4,per-tensor,15,2.863e-04,0.3401
+4,per-channel,15,1.008e-04,0.2010
+2,per-tensor,3,4.457e-03,0.9913
+2,per-channel,3,3.315e-03,0.9125
